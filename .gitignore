@@ -1,0 +1,9 @@
+# dados e ferramentas locais (o site não depende de nada disso)
+var/
+.qa-data/
+.chrome-profile/
+screenshots/
+qa-last.log
+.tmp-*
+*.tmp
+node_modules/

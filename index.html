@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ABISSAL — desça até onde a luz desiste</title>
+  <meta name="description" content="Uma expedição digital imersiva ao ponto mais fundo do oceano. Role para descer até 10.935 metros — e acenda a luz que existe no escuro.">
+  <meta name="theme-color" content="#03141d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="ABISSAL — desça até onde a luz desiste">
+  <meta property="og:description" content="Role para descer até 10.935 metros. O oceano faz o resto.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://caiosad10.github.io/abissal/og.png">
+  <meta property="og:url" content="https://caiosad10.github.io/abissal/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#inicio" aria-label="ABISSAL — início">
+      <svg class="brand__glyph" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+        <path d="M3 20c3-4 6-4 9 0s6 4 9 0 6-4 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -1)"/>
+        <circle cx="16" cy="11" r="2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ABISSAL</span>
+    </a>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a href="#manifesto">A descida</a>
+      <a href="#diario">Diário de bordo</a>
+    </nav>
+    <span class="topbar__depth" aria-hidden="true"><i></i><span id="depth-compact">0</span> m</span>
+    <button class="sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar som do abismo" title="Atmosfera sonora gerada ao vivo no seu navegador">
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound__label">Som</span>
+    </button>
+  </header>
+  <div class="progress" aria-hidden="true"><i id="progress-line"></i></div>
+
+  <aside class="hud" id="hud" aria-hidden="true">
+    <div class="hud__top"><span>Profundidade</span><span class="hud__live"><i></i> descendo</span></div>
+    <div class="hud__value"><span id="depth-value">0</span><span class="hud__unit">m</span></div>
+    <div class="hud__bar"><i id="depth-fill"></i></div>
+    <div class="hud__row"><span>Pressão <b id="pressure-value">1 atm</b></span><span>Luz <b id="light-value">100%</b></span></div>
+  </aside>
+
+  <aside class="depthscale" id="depthscale" aria-hidden="true">
+    <div class="depthscale__track">
+      <span class="depthscale__mark" style="--at:0%">0 m</span>
+      <span class="depthscale__mark" style="--at:11.1%">200 m</span>
+      <span class="depthscale__mark" style="--at:26.8%">1.000 m</span>
+      <span class="depthscale__mark" style="--at:57.5%">4.000 m</span>
+      <span class="depthscale__mark" style="--at:71.9%">6.000 m</span>
+      <span class="depthscale__mark" style="--at:100%">10.935 m</span>
+      <i class="depthscale__now" id="depthscale-now"></i>
+    </div>
+  </aside>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- 0 · SUPERFÍCIE -->
+    <section class="hero" id="inicio" data-depth-marker="0" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Expedição digital · Fossa das Marianas</p>
+
+        <h1 class="hero__title" id="hero-title" aria-label="ABISSAL">
+          <span class="hero__word" aria-hidden="true">
+            <span class="hero__char" style="--i:0">A</span><span class="hero__char" style="--i:1">B</span><span class="hero__char" style="--i:2">I</span><span class="hero__char" style="--i:3">S</span><span class="hero__char" style="--i:4">S</span><span class="hero__char" style="--i:5">A</span><span class="hero__char" style="--i:6">L</span>
+          </span>
+        </h1>
+
+        <div class="hero__foot">
+          <div class="hero__intro">
+            <p class="hero__lede">O ponto mais fundo do planeta não é lenda. É uma fenda no Pacífico — e começa na sua próxima rolagem. Role. O oceano faz o resto.</p>
+            <a class="btn btn--light is-magnetic" href="#manifesto">
+              <span>Iniciar a descida</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Profundidade</dt><dd>10.935<small>m</small></dd></div>
+            <div><dt>Pressão máxima</dt><dd>≈1.100<small>atm</small></dd></div>
+            <div><dt>Luz solar</dt><dd>0<small>%</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__meta">
+          <span class="hero__coords">11°22.4′N · 142°35.5′E</span>
+          <span class="hero__scroll"><i></i> role para descer</span>
+          <span class="hero__soundhint">com som é melhor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · MANIFESTO -->
+    <section class="manifesto" id="manifesto" aria-label="Antes de descer">
+      <div class="manifesto__sticky">
+        <p class="manifesto__label">Antes de descer</p>
+        <p class="manifesto__text" id="manifesto-text">
+          <span class="w">O</span> <span class="w">oceano</span> <span class="w">cobre</span> <span class="w w--accent">70%</span> <span class="w">do</span> <span class="w">planeta.</span>
+          <br><span class="w">Só</span> <span class="w w--accent">28,7%</span> <span class="w">do</span> <span class="w">fundo</span> <span class="w">marinho</span> <span class="w">foi</span> <span class="w">mapeado</span> <span class="w">em</span> <span class="w">alta</span> <span class="w">resolução.</span>
+          <br><span class="w">O</span> <span class="w">que</span> <span class="w">você</span> <span class="w">conhece</span> <span class="w">do</span> <span class="w">mar</span> <span class="w">é</span> <span class="w">só</span> <span class="w">a</span> <span class="w w--accent">superfície</span> <span class="w">de</span> <span class="w">uma</span> <span class="w w--accent">pergunta.</span>
+        </p>
+        <p class="manifesto__coda"><span>Continue</span> — a luz já está indo embora.</p>
+      </div>
+    </section>
+
+    <!-- 2 · ZONA EPIPELÁGICA -->
+    <article class="zone zone--luz" id="zona-200" data-depth="200" aria-labelledby="titulo-200">
+      <div class="zone__sticky">
+        <div class="zone__ghost" aria-hidden="true">01</div>
+        <div class="zone__grid">
+          <div class="zone__copy">
+            <header class="zone__head">
+              <span class="zone__num">01</span><span class="zone__rule"></span><span class="zone__name">Epipelágica · 0–200 m</span>
+            </header>
+            <h2 class="zone__title" id="titulo-200">Ainda há <em>luz.</em></h2>
+            <p class="zone__text">É a faixa que você conhece: o Sol ainda atravessa a água, alimenta a fotossíntese e sustenta corais, algas e quase tudo o que associamos ao mar. Ela é só a primeira camada — e a mais fina.</p>
+            <dl class="zone__facts">
+              <div class="fact"><dt>limite iluminado</dt><dd>200<small>m</small></dd></div>
+              <div class="fact"><dt>luz que ainda resta</dt><dd>≈1<small>%</small></dd></div>
+              <div class="fact"><dt>pressão</dt><dd>21<small>atm</small></dd></div>
+            </dl>
+          </div>
+          <figure class="zone__art zone__art--school">
+            <svg class="art art--school" viewBox="0 0 760 620" role="img" aria-label="Um cardume de peixes atravessa a luz que desce sobre o oceano.">
+              <defs>
+                <radialGradient id="sunOrb" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffe9b5" stop-opacity=".55"/>
+                  <stop offset=".42" stop-color="#ffd88a" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#ffd88a" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="rayBand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff0c9" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="#fff0c9" stop-opacity="0"/>
+                </linearGradient>
+                <g id="fishShape">
+                  <path d="M0 0C16-15 52-18 80 0 52 16 16 14 0 0Z" fill="currentColor"/>
+                  <path d="M74 0 102-19 94 0 102 19Z" fill="currentColor"/>
+                  <path d="M28-9C40-24 56-22 62-11Z" fill="currentColor"/>
+                  <circle cx="17" cy="-2" r="2.2" fill="#04303c" opacity=".65"/>
+                </g>
+              </defs>
+              <circle class="school__orb" cx="562" cy="140" r="270" fill="url(#sunOrb)"/>
+              <circle class="school__ring" cx="562" cy="140" r="78" fill="none" stroke="#ffe9ba" stroke-opacity=".16"/>
+              <path d="M512 20 640 20 792 430 376 430Z" fill="url(#rayBand)" opacity=".55"/>
+              <path class="school__current" d="M-20 490C120 440 230 530 390 488S640 440 800 502" fill="none" stroke="currentColor" stroke-opacity=".12"/>
+              <path class="school__current school__current--b" d="M-20 548C160 500 260 584 430 548S660 512 800 554" fill="none" stroke="currentColor" stroke-opacity=".08"/>
+              <g class="school">
+                <g transform="translate(108 296) scale(2.35)" opacity=".95"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(300 244) scale(1.3) rotate(-4)" opacity=".68"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(404 340) scale(1.75)" opacity=".86"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(540 276) scale(1.2) rotate(5)" opacity=".58"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(90 402) scale(1.05) rotate(-7)" opacity=".46"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(240 438) scale(1.4)" opacity=".55"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(356 472) scale(1) rotate(3)" opacity=".36"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(468 414) scale(1.5) rotate(4)" opacity=".54"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(612 456) scale(1.55)" opacity=".4"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(70 196) scale(.9)" opacity=".3"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(408 196) scale(.8) rotate(5)" opacity=".3"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(522 204) scale(.7)" opacity=".24"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(194 548) scale(1.3) rotate(-3)" opacity=".3"><g class="fish-bob"><use href="#fishShape"/></g></g>
+                <g transform="translate(552 548) scale(.95)" opacity=".28"><g class="fish-bob"><use href="#fishShape"/></g></g>
+              </g>
+            </svg>
+            <figcaption>Fig. 01 — cardume · a luz ainda vem de cima</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 · ZONA MESOPELÁGICA -->
+    <article class="zone zone--crepusculo zone--flip" id="zona-1000" data-depth="1000" aria-labelledby="titulo-1000">
+      <div class="zone__sticky">
+        <div class="zone__ghost" aria-hidden="true">02</div>
+        <div class="zone__grid">
+          <div class="zone__copy">
+            <header class="zone__head">
+              <span class="zone__num">02</span><span class="zone__rule"></span><span class="zone__name">Crepúsculo · 200–1.000 m</span>
+            </header>
+            <h2 class="zone__title" id="titulo-1000">A luz vira <em>lembrança.</em></h2>
+            <p class="zone__text">O azul esfria, depois escurece. Muitos animais daqui passam o dia escondidos e sobem à noite para se alimentar na superfície, voltando antes do amanhecer. Outros nunca sobem: aprenderam a viver de sombra.</p>
+            <dl class="zone__facts">
+              <div class="fact"><dt>fim da luz do Sol</dt><dd>1.000<small>m</small></dd></div>
+              <div class="fact"><dt>temperatura</dt><dd>≈5<small>°C</small></dd></div>
+              <div class="fact"><dt>pressão</dt><dd>101<small>atm</small></dd></div>
+            </dl>
+          </div>
+          <figure class="zone__art zone__art--jelly">
+            <svg class="art art--jelly" viewBox="0 0 640 700" role="img" aria-label="Uma água-viva translúcida, iluminada por dentro, com tentáculos longos que descem pelo escuro.">
+              <defs>
+                <radialGradient id="jellyHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#86eaff" stop-opacity=".24"/>
+                  <stop offset=".55" stop-color="#3f7bff" stop-opacity=".07"/>
+                  <stop offset="1" stop-color="#000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="jellyDome" cx="50%" cy="35%" r="66%">
+                  <stop offset="0" stop-color="#f4feff" stop-opacity=".95"/>
+                  <stop offset=".3" stop-color="#a5f1ff" stop-opacity=".55"/>
+                  <stop offset=".68" stop-color="#4d9dff" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="#3e7bff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="jellyRim" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#bffaff" stop-opacity="0"/>
+                  <stop offset=".5" stop-color="#d8feff" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#a0dbff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="jellyTent" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#c6fbff" stop-opacity=".8"/>
+                  <stop offset=".55" stop-color="#77d4ff" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#5b8dff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <circle class="jelly__halo" cx="320" cy="300" r="290" fill="url(#jellyHalo)"/>
+              <g class="jelly__float">
+                <g class="jelly__tentacles" fill="none" stroke="url(#jellyTent)" stroke-linecap="round">
+                  <path d="M214 350C188 430 236 500 202 574 184 612 208 648 202 688" stroke-width="2.2"/>
+                  <path d="M264 362C290 450 242 520 280 600 296 638 280 660 288 692" stroke-width="1.6"/>
+                  <path d="M302 370C282 470 332 548 300 628 286 660 306 674 302 694" stroke-width="2.6"/>
+                  <path d="M346 370C372 460 322 540 362 620 376 650 356 670 366 696" stroke-width="1.5"/>
+                  <path d="M392 362C370 450 418 530 384 602 370 636 396 658 388 690" stroke-width="2"/>
+                  <path d="M432 350C458 430 410 500 446 578 462 614 438 640 446 680" stroke-width="1.4"/>
+                </g>
+                <g class="jelly__arms" fill="none" stroke="url(#jellyTent)" stroke-linecap="round">
+                  <path d="M286 352C266 420 310 462 286 532 272 572 300 594 288 632" stroke-width="9" opacity=".45"/>
+                  <path d="M324 360C346 430 302 470 326 540 342 584 314 600 326 632" stroke-width="7" opacity=".32"/>
+                  <path d="M368 352C350 428 396 464 368 530 356 560 372 580 366 610" stroke-width="6" opacity=".28"/>
+                </g>
+                <g class="jelly__bell">
+                  <path d="M138 330C138 208 218 108 320 108 422 108 502 208 502 330 462 362 400 372 320 372 240 372 178 362 138 330Z" fill="url(#jellyDome)"/>
+                  <path d="M202 330C202 240 250 156 300 128" fill="none" stroke="#e3feff" stroke-opacity=".28"/>
+                  <path d="M438 330C438 240 390 156 340 128" fill="none" stroke="#e3feff" stroke-opacity=".2"/>
+                  <path d="M259 332C256 245 282 164 308 118" fill="none" stroke="#e3feff" stroke-opacity=".19"/>
+                  <path d="M381 332C384 245 358 164 332 118" fill="none" stroke="#e3feff" stroke-opacity=".13"/>
+                  <path d="M150 327C206 356 262 364 320 364 378 364 434 356 490 327" fill="none" stroke="url(#jellyRim)" stroke-width="1.4"/>
+                  <ellipse cx="320" cy="198" rx="72" ry="34" fill="#fff" opacity=".13"/>
+                </g>
+                <g class="jelly__sparks" fill="#ecfeff">
+                  <circle class="spark" cx="247" cy="214" r="2.2" style="--sd:0s"/>
+                  <circle class="spark" cx="388" cy="168" r="1.6" style="--sd:-1.8s"/>
+                  <circle class="spark" cx="424" cy="270" r="1.2" style="--sd:-3.1s"/>
+                  <circle class="spark" cx="228" cy="288" r="1.5" style="--sd:-2.4s"/>
+                  <circle class="spark" cx="342" cy="138" r="1.2" style="--sd:-4s"/>
+                </g>
+              </g>
+            </svg>
+            <figcaption>Fig. 02 — água-viva · agora, a luz é dela</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 · ZONA BATIPELÁGICA -->
+    <article class="zone zone--meianoite" id="zona-4000" data-depth="4000" aria-labelledby="titulo-4000">
+      <div class="zone__sticky">
+        <div class="zone__ghost" aria-hidden="true">03</div>
+        <div class="zone__grid">
+          <div class="zone__copy">
+            <header class="zone__head">
+              <span class="zone__num">03</span><span class="zone__rule"></span><span class="zone__name">Batipelágica · 1.000–4.000 m</span>
+            </header>
+            <h2 class="zone__title" id="titulo-4000">A meia-noite é <em>permanente.</em></h2>
+            <p class="zone__text">Nenhum raio de sol chega até aqui. O escuro é a regra — mas não falta luz: a maioria dos animais do oceano aberto fabrica o próprio brilho. Serve para atrair uma presa, distrair um predador, talvez encontrar alguém. O peixe-pescador carrega uma isca acesa na testa.</p>
+            <p class="zone__hint"><span class="hint--fine">Mova o cursor pelo escuro — a luz que responder é sua.</span><span class="hint--coarse">Toque e arraste pelo escuro — a luz que responder é sua.</span></p>
+            <dl class="zone__facts">
+              <div class="fact"><dt>onde o Sol deixa de chegar</dt><dd>1.000<small>m</small></dd></div>
+              <div class="fact"><dt>luz solar</dt><dd>0<small>%</small></dd></div>
+              <div class="fact"><dt>pressão a 4.000 m</dt><dd>≈400<small>atm</small></dd></div>
+            </dl>
+          </div>
+          <figure class="zone__art zone__art--angler">
+            <svg class="art art--angler" viewBox="0 0 760 620" role="img" aria-label="A silhueta de um peixe-pescador com uma isca luminosa pendurada na testa e uma boca cheia de dentes finos.">
+              <defs>
+                <radialGradient id="anglerHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#a8baff" stop-opacity=".2"/>
+                  <stop offset=".55" stop-color="#6a79ff" stop-opacity=".06"/>
+                  <stop offset="1" stop-color="#000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="lureGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                  <stop offset=".18" stop-color="#e6eeff" stop-opacity=".7"/>
+                  <stop offset=".45" stop-color="#a8baff" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="#7e92ff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="anglerBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2e3d66"/>
+                  <stop offset=".45" stop-color="#141f3a"/>
+                  <stop offset="1" stop-color="#070d1c"/>
+                </linearGradient>
+                <linearGradient id="anglerFin" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#27355e"/>
+                  <stop offset="1" stop-color="#0b1428"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="340" cy="330" rx="350" ry="290" fill="url(#anglerHalo)"/>
+              <g class="angler">
+                <path class="angler__tail" d="M548 366C602 316 656 296 710 270 672 332 672 386 712 460 652 438 598 414 548 414Z" fill="url(#anglerFin)"/>
+                <path class="angler__spines" d="M366 197 366 150 392 197ZM426 200 442 158 464 206ZM486 220 514 188 528 236Z" fill="url(#anglerFin)" stroke="#91a5e0" stroke-opacity=".28" stroke-width="1"/>
+                <path class="angler__body" d="M96 344C130 322 158 300 192 278 236 206 332 176 434 204 538 232 602 312 590 398 580 468 506 512 420 516 330 520 250 492 210 446 178 432 142 430 96 430 160 412 218 394 286 378 222 364 160 350 96 344Z" fill="url(#anglerBody)" stroke="#91a5e0" stroke-opacity=".4" stroke-width="1.5"/>
+                <path class="angler__fin" d="M344 438C318 480 334 511 396 486 368 476 352 458 344 438Z" fill="url(#anglerFin)" stroke="#91a5e0" stroke-opacity=".25"/>
+                <g class="angler__teeth" fill="#d8e3ff">
+                  <path d="M234 371 236 395 250 369Z"/>
+                  <path d="M190 361 192 389 209 358Z"/>
+                  <path d="M148 353 147 376 162 349Z"/>
+                  <path d="M108 346 104 365 118 343Z"/>
+                  <path d="M140 421 152 400 159 423Z"/>
+                  <path d="M190 405 201 380 211 403Z"/>
+                  <path d="M237 390 247 368 258 386Z"/>
+                </g>
+                <g class="angler__eye">
+                  <circle cx="234" cy="304" r="13" fill="#060e1d" stroke="#b9c9ff" stroke-opacity=".65" stroke-width="1.5"/>
+                  <circle cx="229" cy="300" r="3.4" fill="#eef6ff"/>
+                  <path d="M209 283C226 274 249 276 263 286" fill="none" stroke="#a8b9f4" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g class="angler__lure">
+                  <path d="M302 222C270 150 188 122 122 188" fill="none" stroke="#b9c9ff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+                  <circle class="angler__glow" cx="119" cy="192" r="66" fill="url(#lureGlow)"/>
+                  <circle class="angler__bulb" cx="119" cy="192" r="10" fill="#f4f9ff"/>
+                  <circle cx="115" cy="188" r="3" fill="#fff"/>
+                </g>
+              </g>
+            </svg>
+            <figcaption>Fig. 03 — peixe-pescador · a isca acende sozinha</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 · ZONA ABISSOPELÁGICA -->
+    <article class="zone zone--abismo zone--flip" id="zona-6000" data-depth="6000" aria-labelledby="titulo-6000">
+      <div class="zone__sticky">
+        <div class="zone__ghost" aria-hidden="true">04</div>
+        <div class="zone__grid">
+          <div class="zone__copy">
+            <header class="zone__head">
+              <span class="zone__num">04</span><span class="zone__rule"></span><span class="zone__name">Abissal · 4.000–6.000 m</span>
+            </header>
+            <h2 class="zone__title" id="titulo-6000">O peso <em>do mundo.</em></h2>
+            <p class="zone__text">A pressão passa de 400 atmosferas. Faz frio, falta comida e o Sol é uma história que ninguém aqui ouviu. Mesmo assim, o fundo está cheio: pepinos-do-mar, anfípodes, estrelas-do-mar, vermes e corais de águas frias formam ecossistemas inteiros. A vida não precisa de luz para ser imensa.</p>
+            <dl class="zone__facts">
+              <div class="fact"><dt>pressão a 6.000 m</dt><dd>≈600<small>atm</small></dd></div>
+              <div class="fact"><dt>temperatura</dt><dd>≈2<small>°C</small></dd></div>
+              <div class="fact"><dt>luz do Sol</dt><dd>0<small>%</small></dd></div>
+            </dl>
+          </div>
+          <figure class="zone__art zone__art--siphon">
+            <svg class="art art--siphon" viewBox="0 0 620 760" role="img" aria-label="Um sifonóforo feito de pequenos pontos de luz lilases ligados por um filamento delicado, com tentáculos que descem.">
+              <defs>
+                <radialGradient id="siphonHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#c3a8ff" stop-opacity=".2"/>
+                  <stop offset=".58" stop-color="#7861ff" stop-opacity=".05"/>
+                  <stop offset="1" stop-color="#000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="siphonNode" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+                  <stop offset=".3" stop-color="#e3d5ff" stop-opacity=".8"/>
+                  <stop offset=".68" stop-color="#b197ff" stop-opacity=".22"/>
+                  <stop offset="1" stop-color="#9c84ff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="siphonStem" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#eee5ff" stop-opacity=".85"/>
+                  <stop offset=".55" stop-color="#c5b0ff" stop-opacity=".4"/>
+                  <stop offset="1" stop-color="#b198ff" stop-opacity=".05"/>
+                </linearGradient>
+                <linearGradient id="siphonTent" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d8c7ff" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#ac92ff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <circle cx="310" cy="380" r="320" fill="url(#siphonHalo)"/>
+              <g class="siphon">
+                <g class="siphon__tentacles" fill="none" stroke="url(#siphonTent)" stroke-width="1" stroke-linecap="round">
+                  <path d="M300 250C222 350 292 480 214 648"/>
+                  <path d="M312 320C394 400 292 514 380 676"/>
+                  <path d="M320 592C250 646 332 700 300 730"/>
+                  <path d="M336 156C408 240 328 316 420 400"/>
+                  <path d="M300 452C252 512 322 560 260 626"/>
+                  <path d="M346 548C412 598 334 686 376 728"/>
+                  <path d="M306 90C240 150 330 196 278 250"/>
+                </g>
+                <path class="siphon__stem" d="M300 46C382 132 252 220 310 320 372 422 258 502 320 592 345 632 350 684 336 736" fill="none" stroke="url(#siphonStem)" stroke-width="2" stroke-linecap="round"/>
+                <g class="siphon__nodes">
+                  <g class="siphon-node" transform="translate(306 92)">
+                    <circle r="74" fill="url(#siphonNode)" opacity=".5"/><circle r="31" fill="none" stroke="#e9dcff" stroke-opacity=".22"/><circle r="13" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node siphon-node--small" transform="translate(357 168)">
+                    <circle r="44" fill="url(#siphonNode)" opacity=".42"/><circle r="9" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node" transform="translate(300 244)">
+                    <circle r="66" fill="url(#siphonNode)" opacity=".5"/><circle r="27" fill="none" stroke="#e9dcff" stroke-opacity=".2"/><circle r="12" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node siphon-node--big" transform="translate(318 344)">
+                    <circle r="92" fill="url(#siphonNode)" opacity=".5"/><circle r="44" fill="none" stroke="#e9dcff" stroke-opacity=".24"/><circle r="18" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node siphon-node--small" transform="translate(294 452)">
+                    <circle r="50" fill="url(#siphonNode)" opacity=".45"/><circle r="10" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node" transform="translate(338 548)">
+                    <circle r="64" fill="url(#siphonNode)" opacity=".5"/><circle r="25" fill="none" stroke="#e9dcff" stroke-opacity=".2"/><circle r="11" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node siphon-node--small" transform="translate(332 638)">
+                    <circle r="46" fill="url(#siphonNode)" opacity=".42"/><circle r="9" fill="url(#siphonNode)"/>
+                  </g>
+                  <g class="siphon-node siphon-node--small" transform="translate(335 716)">
+                    <circle r="34" fill="url(#siphonNode)" opacity=".34"/><circle r="7" fill="url(#siphonNode)"/>
+                  </g>
+                </g>
+                <g class="siphon__dust" fill="#f4edff">
+                  <circle cx="232" cy="300" r="1.7" opacity=".65"/>
+                  <circle cx="406" cy="388" r="1.2" opacity=".5"/>
+                  <circle cx="250" cy="512" r="1.3" opacity=".4"/>
+                  <circle cx="388" cy="620" r="1.8" opacity=".55"/>
+                  <circle cx="274" cy="686" r="1.1" opacity=".45"/>
+                </g>
+              </g>
+            </svg>
+            <figcaption>Fig. 04 — sifonóforo · uma colônia, muitos pontos de luz</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 · ZONA HADAL -->
+    <section class="finale" id="fundo" data-depth-marker="10935" aria-labelledby="titulo-fundo">
+      <div class="finale__rings" aria-hidden="true">
+        <svg viewBox="0 0 900 900" fill="none">
+          <circle class="ring ring--a" cx="450" cy="450" r="428"/>
+          <circle class="ring ring--b" cx="450" cy="450" r="342" stroke-dasharray="2 14"/>
+          <circle class="ring ring--c" cx="450" cy="450" r="246"/>
+          <circle class="ring ring--d" cx="450" cy="450" r="146" stroke-dasharray="1 9"/>
+          <circle class="ring ring--dot" cx="450" cy="450" r="5"/>
+        </svg>
+      </div>
+      <div class="finale__inner">
+        <header class="finale__head">
+          <span class="finale__num">05</span><span class="zone__rule"></span><span class="finale__zone">Zona hadal · 6.000–10.935 m</span>
+        </header>
+        <p class="finale__pre">Você chegou ao ponto mais fundo que a Terra conhece.</p>
+        <h2 class="finale__title" id="titulo-fundo">10.935<span class="finale__unit">metros</span></h2>
+        <div class="finale__body">
+          <p class="finale__text">Depressão Challenger, sul da Fossa das Marianas, Pacífico ocidental. A água aqui pesa cerca de 1.100 vezes mais do que na superfície. E ainda assim, existe vida: peixes-caracol já foram vistos a mais de 8.000 m, e anfípodes sobrevivem nestas trincheiras.</p>
+          <div class="finale__aside">
+            <p class="finale__small">Profundidade máxima medida: 10.935 ± 6 m.<br>Pressão no fundo: ≈ 1.094 atm.</p>
+            <p class="finale__sign">A descida termina. O diário, não.</p>
+          </div>
+        </div>
+        <div class="finale__actions">
+          <a class="btn btn--light is-magnetic" href="#diario">
+            <span>Deixar minha linha no diário</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#inicio">
+            <span>Voltar à superfície</span>
+            <svg class="btn__arrow btn__arrow--up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · DIÁRIO DE BORDO -->
+    <section class="diary" id="diario" aria-labelledby="diario-titulo">
+      <div class="diary__wrap">
+        <div class="diary__head">
+          <div class="diary__intro" data-reveal>
+            <p class="eyebrow">Diário de bordo</p>
+            <h2 class="diary__title" id="diario-titulo">Uma linha para quem <em>descer depois.</em></h2>
+            <p class="diary__text">Você chegou até aqui. Deixe uma impressão — uma frase só — para a próxima pessoa que apagar a luz da superfície. Sem contas, sem cookies, sem barulho.</p>
+            <p class="diary__mode" id="diary-mode" data-state="loading"><i></i><span>Abrindo o diário…</span></p>
+          </div>
+          <div class="diary__form-wrap" data-reveal id="diary-form-wrap">
+            <form class="diary-form" id="diary-form" novalidate>
+              <div class="field">
+                <label for="diary-name">Seu nome</label>
+                <input id="diary-name" name="name" type="text" maxlength="24" autocomplete="name" placeholder="Como quer assinar?" required>
+                <p class="field__error" id="name-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <div class="field__label-row">
+                  <label for="diary-message">Uma linha para quem vier depois</label>
+                  <span class="field__count" id="message-count" aria-hidden="true">0/140</span>
+                </div>
+                <textarea id="diary-message" name="message" rows="3" maxlength="140" placeholder="Ex.: nunca mais vou olhar para o mar do mesmo jeito." required></textarea>
+                <p class="field__error" id="message-error" role="alert"></p>
+              </div>
+              <label class="diary-form__hp" for="diary-website">Não preencha este campo</label>
+              <input class="diary-form__hp" id="diary-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="diary-form__footer">
+                <button class="btn btn--solid" type="submit" id="diary-submit">
+                  <span>Registrar no diário</span>
+                  <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                </button>
+                <p class="diary-form__status" id="diary-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="diary__entries" data-reveal>
+          <div class="diary__entries-head">
+            <h3>Últimas linhas</h3>
+            <span id="diary-count" aria-live="polite">—</span>
+          </div>
+          <ol class="diary__list" id="diary-list" aria-label="Mensagens do diário de bordo"></ol>
+          <p class="diary__empty" id="diary-empty" hidden>O diário ainda está vazio. Seja a primeira pessoa a deixar uma linha.</p>
+          <noscript><p class="diary__empty">Ative o JavaScript para ler e registrar mensagens do diário.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="rodape">
+    <div class="footer__wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <p class="footer__logo">ABISSAL</p>
+          <p>Uma experiência digital sobre o escuro que nos cerca — e sobre o pouco que ainda sabemos dele.</p>
+          <p class="footer__tech">HTML, CSS, Canvas e Node.<br>Zero dependências, zero imagens externas. Cada luz que você vê é desenhada em tempo real.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Fontes</h2>
+          <ul>
+            <li><a href="https://oceanexplorer.noaa.gov/ocean-fact/explored/" target="_blank" rel="noopener noreferrer">NOAA Ocean Exploration — quanto do oceano já foi explorado (abr. 2026) ↗</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Challenger_Deep" target="_blank" rel="noopener noreferrer">Wikipedia — Challenger Deep: 10.935 ± 6 m ↗</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Deep_sea" target="_blank" rel="noopener noreferrer">Wikipedia — Deep sea: zonas, luz e bioluminescência ↗</a></li>
+          </ul>
+          <p class="footer__disclaimer">Valores aproximados, arredondados para contar a história. A arte é original e ilustrativa.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Por dentro</h2>
+          <ul>
+            <li><a href="https://github.com/Caiosad10/abissal" target="_blank" rel="noopener noreferrer">Código-fonte no GitHub ↗</a></li>
+            <li>Diário: Node.js sem frameworks, <code>fetch</code> + JSON atômico</li>
+            <li>Animações e transições: Canvas 2D, SVG, CSS e pouca gordura</li>
+            <li>Sem cookies, sem trackers, sem analytics. Só o que você escrever no diário.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__base">
+        <p>Feito à mão · <span>2026</span></p>
+        <a class="footer__top" href="#inicio">Voltar à superfície <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Esta experiência usa JavaScript para desenhar o oceano e responder ao seu cursor. O texto continua legível sem ele — mas o escuro fica mais bonito com luz.</p>
+  </noscript>
+</body>
+</html>

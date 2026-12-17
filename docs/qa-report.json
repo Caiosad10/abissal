@@ -1,0 +1,279 @@
+{
+  "startedAt": "2026-12-17T17:32:14.058Z",
+  "base": "http://127.0.0.1:4181",
+  "checks": [
+    {
+      "name": "desktop · sem overflow horizontal no topo",
+      "ok": true
+    },
+    {
+      "name": "desktop · um único h1 e ele é ABISSAL",
+      "ok": true
+    },
+    {
+      "name": "desktop · fontes self-hosted carregadas",
+      "ok": true
+    },
+    {
+      "name": "desktop · canvas do oceano com tamanho real",
+      "ok": true
+    },
+    {
+      "name": "desktop · diário carregado do servidor com 3 exemplos",
+      "ok": true
+    },
+    {
+      "name": "desktop · nenhum recurso externo bloqueado/carregado",
+      "ok": true
+    },
+    {
+      "name": "som · liga ao clique com gesto real (aria-pressed=true)",
+      "ok": true
+    },
+    {
+      "name": "som · barras animam quando ligado",
+      "ok": true
+    },
+    {
+      "name": "som · desliga no segundo clique (aria-pressed=false)",
+      "ok": true
+    },
+    {
+      "name": "CTA “Iniciar a descida” rola até o manifesto (hash #manifesto)",
+      "ok": true
+    },
+    {
+      "name": "manifesto · palavras acendem com a rolagem (primeiras visíveis, últimas ainda apagadas)",
+      "ok": true
+    },
+    {
+      "name": "manifesto · no fim da rolagem, a última linha está acesa",
+      "ok": true
+    },
+    {
+      "name": "200 m · profundidade no HUD confere",
+      "ok": true
+    },
+    {
+      "name": "200 m · conteúdo revelado (opacidade > .95)",
+      "ok": true
+    },
+    {
+      "name": "200 m · título dentro da viewport",
+      "ok": true
+    },
+    {
+      "name": "200 m · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "1.000 m · profundidade no HUD confere",
+      "ok": true
+    },
+    {
+      "name": "1.000 m · conteúdo revelado (opacidade > .95)",
+      "ok": true
+    },
+    {
+      "name": "1.000 m · título dentro da viewport",
+      "ok": true
+    },
+    {
+      "name": "1.000 m · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "4.000 m · profundidade no HUD confere",
+      "ok": true
+    },
+    {
+      "name": "4.000 m · conteúdo revelado (opacidade > .95)",
+      "ok": true
+    },
+    {
+      "name": "4.000 m · título dentro da viewport",
+      "ok": true
+    },
+    {
+      "name": "4.000 m · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "6.000 m · profundidade no HUD confere",
+      "ok": true
+    },
+    {
+      "name": "6.000 m · conteúdo revelado (opacidade > .95)",
+      "ok": true
+    },
+    {
+      "name": "6.000 m · título dentro da viewport",
+      "ok": true
+    },
+    {
+      "name": "6.000 m · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "luz interativa · o texto de instrução está visível (mouse)",
+      "ok": true
+    },
+    {
+      "name": "finale · HUD some ao chegar ao fundo (sem overlay nos botões)",
+      "ok": true
+    },
+    {
+      "name": "finale · 10.935 metros e título visíveis",
+      "ok": true
+    },
+    {
+      "name": "finale · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "diário · bloco revelado após rolar",
+      "ok": true
+    },
+    {
+      "name": "diário · contagem inicial = 3 linhas",
+      "ok": true
+    },
+    {
+      "name": "diário · validação impede envio vazio e marca os campos",
+      "ok": true
+    },
+    {
+      "name": "diário · contador de caracteres atualiza",
+      "ok": true
+    },
+    {
+      "name": "diário · POST guarda e mostra a linha como primeira",
+      "ok": true
+    },
+    {
+      "name": "diário · entrada nova não é marcada como exemplo e ganha horário relativo",
+      "ok": true
+    },
+    {
+      "name": "diário · status confirma e contagem sobe para 4",
+      "ok": true
+    },
+    {
+      "name": "diário · HTML no texto é exibido como texto (sem executar, sem criar tags)",
+      "ok": true
+    },
+    {
+      "name": "servidor · realmente persistiu 2 entradas reais além dos 3 exemplos",
+      "ok": true
+    },
+    {
+      "name": "mobile · viewport 390 sem overflow horizontal no topo",
+      "ok": true
+    },
+    {
+      "name": "mobile · pílula de profundidade existe e HUD grande está desligado",
+      "ok": true
+    },
+    {
+      "name": "mobile · título do hero cabe na viewport",
+      "ok": true
+    },
+    {
+      "name": "mobile · toque emulado é reconhecido (pointer coarse)",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-200 · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-200 · conteúdo revelado e dentro da área útil",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-200 · pílula de profundidade aparece ao rolar",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-4000 · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-4000 · conteúdo revelado e dentro da área útil",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-4000 · pílula de profundidade aparece ao rolar",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-6000 · sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-6000 · conteúdo revelado e dentro da área útil",
+      "ok": true
+    },
+    {
+      "name": "mobile #zona-6000 · pílula de profundidade aparece ao rolar",
+      "ok": true
+    },
+    {
+      "name": "mobile · dica de interação fala em tocar (não em cursor)",
+      "ok": true
+    },
+    {
+      "name": "mobile · finale sem overflow e sem HUD sobre os botões",
+      "ok": true
+    },
+    {
+      "name": "mobile · diário sem overflow horizontal",
+      "ok": true
+    },
+    {
+      "name": "mobile · formulário e campos cabem na viewport",
+      "ok": true
+    },
+    {
+      "name": "reduced · preferência de mídia respeitada",
+      "ok": true
+    },
+    {
+      "name": "reduced · letras do hero não animam e estão visíveis",
+      "ok": true
+    },
+    {
+      "name": "reduced · conteúdo continua visível sem as transições ligadas à rolagem",
+      "ok": true
+    },
+    {
+      "name": "reduced · HUD de profundidade ainda funciona",
+      "ok": true
+    }
+  ],
+  "pages": [
+    {
+      "viewport": "1440x900",
+      "mobile": false,
+      "reduced": false,
+      "console": []
+    },
+    {
+      "viewport": "390x844",
+      "mobile": true,
+      "reduced": false,
+      "console": []
+    },
+    {
+      "viewport": "1440x900",
+      "mobile": false,
+      "reduced": true,
+      "console": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-17T17:32:48.537Z",
+  "failures": 0,
+  "total": 62,
+  "passed": 62
+}

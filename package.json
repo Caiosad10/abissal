@@ -1,0 +1,16 @@
+{
+  "name": "abissal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ABISSAL — uma expedição digital interativa ao ponto mais fundo do oceano. Canvas 2D, SVG, CSS e Node sem dependências.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "open": "node server.mjs --open",
+    "test": "node --test scripts/api.test.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
