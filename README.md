@@ -159,6 +159,10 @@ O QA cobre, entre outras coisas: overflow horizontal em cada capítulo; HUD most
 - Ilustrações, oceano, texto, trilha sonora procedural, código e design: feitos para este projeto. Nenhuma imagem de terceiros.
 - O projeto é um experimento de portfólio; não é afiliado à NOAA, à Wikipédia ou a qualquer instituição de pesquisa. “ABISSAL” é um nome de ficção para uma experiência real.
 
+### Notas de processo
+
+O que custou, o que funcionou e o que eu faria diferente nesta experiência está em [`docs/RETROSPECTIVA.md`](docs/RETROSPECTIVA.md).
+
 ---
 
 **Feito à mão.** Sem build, sem bundler, sem `node_modules`. Cada luz que você vê é desenhada em tempo real.
